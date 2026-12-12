@@ -30,7 +30,11 @@ Aplicación en Flutter que se conecta a la API pública de Rick and Morty para b
 * `flutter_test` (pruebas unitarias y de widgets)
 
 ## Cómo ejecutar el proyecto
-1. Clonar el repositorio:
-   ```bash
-   git clone [https://github.com/capizisaac/rick-and-morty-flutter.git](https://github.com/capizisaac/rick-and-morty-flutter.git)
-   cd rick-and-morty-flutter
+
+### 1. Clonar, instalar dependencias y ejecutar
+```bash
+git clone [https://github.com/capizisaac/rick-and-morty-flutter.git](https://github.com/capizisaac/rick-and-morty-flutter.git)
+cd rick-and-morty-flutter
+flutter pub get
+flutter run
+flutter test 
