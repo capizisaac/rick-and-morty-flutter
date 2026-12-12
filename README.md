@@ -37,4 +37,52 @@ git clone [https://github.com/capizisaac/rick-and-morty-flutter.git](https://git
 cd rick-and-morty-flutter
 flutter pub get
 flutter run
-flutter test 
+```
+
+### 2. Ejecutar pruebas automatizadas
+```bash
+flutter test
+```
+
+### 3. Flujo para colaboradores (Pull Requests)
+```bash
+git checkout -b feature/tu-usuario-mejora
+# Realizar cambios y commits en español (feat:, fix:, refactor:, docs:)
+git push -u origin feature/tu-usuario-mejora
+```
+
+## Investigación aplicada: Pruebas automatizadas
+* **Problema que resuelve:** Permite comprobar de forma automática que la conversión de JSON, las respuestas de la API y los widgets funcionen bien sin depender de internet ni revisar todo manualmente cada vez que se cambia código.
+* **Cómo se configuró:** Se usó `flutter_test` (que ya viene en Flutter) junto con `MockClient` del paquete `http/testing.dart`. Para poder probar el servicio sin internet, se modificó `ApiService` para recibir un `http.Client` opcional en el constructor, y se agregó comparación por valor (`==` y `hashCode`) en el modelo `Character`.
+* **Ejemplo de prueba unitaria:**
+```dart
+final mockClient = MockClient((request) async {
+  return http.Response('{"error": "There is nothing here"}', 404);
+});
+
+final service = ApiService(client: mockClient);
+final characters = await service.fetchCharacters(query: 'PersonajeInexistente');
+expect(characters, isEmpty);
+```
+* **Qué hace el ejemplo:** Simula una respuesta `404` cuando no existen coincidencias en la búsqueda y verifica que `fetchCharacters` devuelva una lista vacía sin lanzar errores.
+* **Dificultades encontradas y soluciones:**
+  * **Aislamiento de red en pruebas:** Al principio `ApiService` llamaba directamente a `http.get`, así que no se podía probar sin conexión. Se solucionó pasando el `http.Client` por parámetro y eliminando el `widget_test.dart` inicial que venía roto.
+  * **Permiso de red en Android Release:** Al instalar el `app-release.apk` en un teléfono físico, Android bloqueaba las peticiones HTTP porque Flutter solo agrega el permiso automáticamente en modo *debug*. Se resolvió añadiendo `<uses-permission android:name="android.permission.INTERNET"/>` en `android/app/src/main/AndroidManifest.xml`.
+* **Fuentes consultadas:**
+  1. Documentación oficial de Flutter — *Testing Flutter apps*: https://docs.flutter.dev/testing/overview
+  2. Documentación oficial de Flutter — *An introduction to widget testing*: https://docs.flutter.dev/cookbook/testing/widget/introduction
+  3. Documentación de Dart / pub.dev — *MockClient class (package:http)*: https://pub.dev/documentation/http/latest/testing/MockClient-class.html
+
+## Colaboración (Pull Requests recibidos)
+*(Completar cuando tus compañeros envíen sus mejoras)*
+* **PR #1:** *(Mejora funcional)* — `@usuario1`
+* **PR #2:** *(Mejora de calidad)* — `@usuario2`
+
+## Uso de Inteligencia Artificial
+* **Herramienta:** Google Gemini.
+* **Para qué se usó:** Apoyo para organizar las carpetas del proyecto, resolver errores de diseño responsivo en pantalla de detalle, plantear los casos de prueba con `MockClient`, diagnosticar el permiso de red en Android y revisar la redacción de este documento.
+* **Qué se modificó:** Se ajustaron los nombres de archivos y métodos propios (`caracter.dart`, `api_services.dart`), se configuró el permiso en `AndroidManifest.xml`, se probó cada pantalla en dispositivo real y se validaron las pruebas con `flutter test`.
+
+## Enlaces de entrega
+* **Repositorio:** https://github.com/capizisaac/rick-and-morty-flutter
+* **APK (Release):** https://github.com/capizisaac/rick-and-morty-flutter/releases/tag/v1.0.0
