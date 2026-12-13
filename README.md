@@ -8,7 +8,7 @@ Aplicación en Flutter que se conecta a la API pública de Rick and Morty para b
 * **Materia:** Programación para Dispositivos Móviles (Programación IV)
 * **Universidad:** Universidad ECOTEC
 * **Docente:** Gregorio Cruz
-* **Colaboradores:** *(Agregar aquí los usuarios de GitHub de tus 2 compañeros)*
+* **Colaboradores:** @mmalesecotec **
 
 ## Capturas de pantalla
 
