@@ -73,10 +73,10 @@ expect(characters, isEmpty);
   2. Documentación oficial de Flutter — *An introduction to widget testing*: https://docs.flutter.dev/cookbook/testing/widget/introduction
   3. Documentación de Dart / pub.dev — *MockClient class (package:http)*: https://pub.dev/documentation/http/latest/testing/MockClient-class.html
 
-## Colaboración (Pull Requests recibidos)
-*(Completar cuando tus compañeros envíen sus mejoras)*
-* **PR #1:** *(Mejora funcional)* — `@usuario1`
-* **PR #2:** *(Mejora de calidad)* — `@usuario2`
+## Colaboración y Revisión Cruzada
+
+* **Pull Requests recibidos en este repositorio:** Sin contribuciones externas registradas hasta la fecha de entrega.
+* **Contribución enviada:** [PR #5 en ProgramacionIV-Integrador1](https://github.com/mmalesecotec/ProgramacionIV-Integrador1/pull/5) (`@mmalesecotec`) — Compactación del menú de categorías con scroll dinámico y corrección de referencias en `HomeScreen`.
 
 ## Uso de Inteligencia Artificial
 * **Herramienta:** Google Gemini.
